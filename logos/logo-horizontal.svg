@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14503B"/>
+      <stop offset="1" stop-color="#0A2A20"/>
+    </linearGradient>
+  </defs>
+  <!-- emblem -->
+  <g transform="translate(100 100)">
+    <circle r="82" fill="url(#g2)"/>
+    <circle r="82" fill="none" stroke="#C9A04A" stroke-width="5"/>
+    <circle r="70" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+    <g transform="translate(0 -6) scale(.62)">
+      <rect x="-120" y="-52" width="34" height="52" rx="4" fill="#C9A04A"/>
+      <rect x="-78" y="-52" width="34" height="52" rx="4" fill="#E4C078"/>
+      <rect x="-36" y="-52" width="34" height="52" rx="4" fill="#8A5A22"/>
+      <rect x="6" y="-52" width="34" height="52" rx="4" fill="#C9A04A"/>
+      <rect x="48" y="-52" width="34" height="52" rx="4" fill="#E4C078"/>
+      <path d="M-140 0h280l-26 44c-4 8-14 14-26 14H-94c-12 0-22-6-26-14z" fill="#0F3D2E" stroke="#C9A04A" stroke-width="5"/>
+      <path d="M-60 -52v-30M60 -52v-30" stroke="#C9A04A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-60 -82h120" stroke="#C9A04A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M-34 44q17-12 34 0t34 0" fill="none" stroke="#C9A04A" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- wordmark -->
+  <text x="215" y="95" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="bold" fill="#0F3D2E" letter-spacing="2">Bhavyank</text>
+  <text x="218" y="135" font-family="Georgia,'Times New Roman',serif" font-size="26" fill="#8A6420" letter-spacing="7">GLOBAL EXIM LLP</text>
+  <rect x="218" y="152" width="330" height="5" rx="2.5" fill="#C9A04A"/>
+  <text x="218" y="182" font-family="Georgia,'Times New Roman',serif" font-size="19" fill="#56625B" letter-spacing="2">Rice · Spices · Peanuts — Exported from Gujarat</text>
+</svg>

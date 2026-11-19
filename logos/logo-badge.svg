@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14503B"/>
+      <stop offset="1" stop-color="#0A2A20"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4C078"/>
+      <stop offset="1" stop-color="#C9A04A"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="url(#g)"/>
+  <rect x="34" y="34" width="444" height="444" rx="96" fill="none" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="48" y="48" width="416" height="416" rx="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+  <!-- ship -->
+  <g transform="translate(256 235)">
+    <rect x="-120" y="-52" width="34" height="52" rx="4" fill="#C9A04A"/>
+    <rect x="-78" y="-52" width="34" height="52" rx="4" fill="#E4C078"/>
+    <rect x="-36" y="-52" width="34" height="52" rx="4" fill="#8A5A22"/>
+    <rect x="6" y="-52" width="34" height="52" rx="4" fill="#C9A04A"/>
+    <rect x="48" y="-52" width="34" height="52" rx="4" fill="#E4C078"/>
+    <path d="M-140 0h280l-26 44c-4 8-14 14-26 14H-94c-12 0-22-6-26-14z" fill="#0F3D2E" stroke="#C9A04A" stroke-width="5"/>
+    <path d="M-140 8h280" stroke="#C9A04A" stroke-width="4"/>
+    <path d="M-60 -52v-30M60 -52v-30" stroke="#C9A04A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-60 -82h120" stroke="#C9A04A" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- waves -->
+  <g fill="none" stroke="#C9A04A" stroke-width="7" stroke-linecap="round">
+    <path d="M140 330q20-14 40 0t40 0 40 0 40 0 40 0 40 0"/>
+    <path d="M160 356q20-14 40 0t40 0 40 0 40 0 40 0" opacity=".7"/>
+  </g>
+  <text x="256" y="428" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="bold" fill="#F5EFE2" letter-spacing="4">BHAVYANK</text>
+  <text x="256" y="470" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" fill="#C9A04A" letter-spacing="8">GLOBAL EXIM</text>
+</svg>
