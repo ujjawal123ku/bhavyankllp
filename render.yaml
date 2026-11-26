@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: bhavyankllp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate && python manage.py collectstatic --noinput && gunicorn config.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: SITE_URL
+        value: https://bhavyankllp.onrender.com
+      - key: WHATSAPP_NUMBER
+        value: "9213421623"
+      - key: CONTACT_EMAIL
+        value: Bhavyankllp234@gmail.com
