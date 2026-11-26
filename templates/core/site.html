@@ -1,18 +1,26 @@
 {% load static core_extras %}<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ meta.title }}</title>
 <meta name="description" content="{{ meta.description }}">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0F3D2E">
 <link rel="canonical" href="{{ canonical }}">
 <link rel="icon" type="image/svg+xml" href="{% static 'logos/logo-circle.svg' %}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{{ meta.title }}">
 <meta property="og:description" content="{{ meta.description }}">
 <meta property="og:url" content="{{ canonical }}">
-{% if meta.image %}<meta property="og:image" content="{{ meta.image }}">{% endif %}
+<meta property="og:image" content="{{ meta.image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta.title }}">
+<meta name="twitter:description" content="{{ meta.description }}">
+<meta name="twitter:image" content="{{ meta.image }}">
+{% for j in ld_json %}<script type="application/ld+json">{{ j }}</script>{% endfor %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.name }}","url":"{{ site.url }}","email":"{{ site.email }}","description":"Exporters of rice, whole spices and powders, makhana, millet and peanuts from Gujarat, India.","address":[{"@type":"PostalAddress","streetAddress":"44, Jay Ambe Residency, near New Circuit House, Chansma Highway","addressLocality":"Patan","addressRegion":"Gujarat","postalCode":"384265","addressCountry":"IN"},{"@type":"PostalAddress","streetAddress":"106, Sangath 2 Shopping, Modi Stadium, Sabarmati Road","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380005","addressCountry":"IN"}]}</script>
 <script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -53,7 +61,7 @@
 </div></header>
 
 <main id="top">
-<div class="hero" id="hero" data-pg="home">
+{% if page|in_pg:"home" %}<div class="hero" id="hero" data-pg="home">
 <div class="hbg" aria-hidden="true"><img src="{% static 'img/40a03dbb8f.jpg' %}" alt="" style="animation-delay:0s"><img src="{% static 'img/96d481aceb.jpg' %}" alt="" style="animation-delay:6s"><img src="{% static 'img/2a27e4f542.jpg' %}" alt="" style="animation-delay:12s"><img src="{% static 'img/09cb8c5d62.jpg' %}" alt="" style="animation-delay:18s"></div>
 <canvas id="gc" aria-hidden="true"></canvas>
 <div class="pf p1" data-d="46" data-r="-9" data-t="8" aria-hidden="true"><svg viewBox="0 0 240 320"><use href="#pr"/></svg></div>
@@ -69,11 +77,11 @@
 <div class="bigs" data-d="-44" data-t="7" aria-hidden="true"><svg viewBox="0 0 300 140"><use href="#sh"/></svg></div>
 <div class="sea" aria-hidden="true"><div class="wv w1" data-d="-22"></div><div class="wv w2" data-d="-34"></div></div>
 <div class="cs" id="cs" aria-hidden="true"><svg viewBox="0 0 300 140"><use href="#sh"/></svg></div>
-</div>
+</div>{% endif %}
 
-<div class="mq" data-pg="home" aria-hidden="true"><div><span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦<span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦</div></div>
+{% if page|in_pg:"home" %}<div class="mq" data-pg="home" aria-hidden="true"><div><span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦<span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦</div></div>{% endif %}
 
-<section data-pg="home about" id="about"><div class="wrap">
+{% if page|in_pg:"home about" %}<section data-pg="home about" id="about"><div class="wrap">
 <div class="head rv"><h2>One team from Gujarat’s farms to your port</h2></div>
 <p class="abt rv">Bhavyank Global Exim LLP is based in Patan, Gujarat, with a commercial office in Ahmedabad. We work with farms, mills and processors across the region and stay with your order from the first enquiry to delivery at port. We supply premium products sourced from India’s best producing states and support both export and import requirements.</p>
 <div class="rings">
@@ -81,9 +89,9 @@
 <div class="st tilt rv" data-spot style="--i:1"><b data-n="17">0</b><span>Export products</span></div>
 <div class="st tilt rv" data-spot style="--i:2"><b data-n="5">0</b><span>Steps from enquiry to port</span></div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="home about" id="why" class="alt"><div class="wrap">
+{% if page|in_pg:"home about" %}<section data-pg="home about" id="why" class="alt"><div class="wrap">
 <div class="head rv"><h2>Why choose Bhavya?</h2><p>Your trusted partner in quality agricultural exports.</p></div>
 <div class="why">
 <div class="wy rv" data-spot style="--i:0"><div class="ic" aria-hidden="true">⭐</div><div><h3>Premium quality</h3><p>Carefully selected products that meet international quality standards.</p></div></div>
@@ -94,9 +102,9 @@
 <div class="wy rv" data-spot style="--i:1"><div class="ic" aria-hidden="true">🌍</div><div><h3>Export expertise</h3><p>Professional knowledge of international markets and export operations.</p></div></div>
 <div class="wy rv" data-spot style="--i:0"><div class="ic" aria-hidden="true">🤝</div><div><h3>Customer satisfaction</h3><p>Long-term relationships built on trust and reliability.</p></div></div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="home" id="best"><div class="wrap">
+{% if page|in_pg:"home" %}<section data-pg="home" id="best"><div class="wrap">
 <div class="head rv"><h2>Our best products</h2><p>Explore our premium product range.</p></div>
 <div class="bp">
 <article class="bc rv" style="--i:0"><img src="{% static 'img/022f3596ce.jpg' %}" alt="Bowls of turmeric, chilli powder, cumin, coriander and other whole spices" loading="lazy"><div><h3>Premium spices</h3><p>Whole spices and powders, cleaned, graded and packed for export.</p><a class="btn go2" href="/products/" data-c="Whole spices &amp; powder" data-q="">View details</a></div></article>
@@ -104,25 +112,25 @@
 <article class="bc rv" style="--i:2"><img src="{% static 'img/18415af6fd.jpg' %}" alt="Wooden bowls of lentils, split pulses and chickpeas" loading="lazy"><div><h3>Pulses</h3><p>Pulses and lentils, cleaned and graded for export.</p><a class="btn go2" href="/products/" data-c="All" data-q="pulses">View details</a></div></article>
 <article class="bc rv" style="--i:3"><img src="{% static 'img/f9e9c1f290.jpg' %}" alt="Fresh maize, peas, potatoes and a bowl of rice and pulses on a wooden table" loading="lazy"><div><h3>Agro commodities</h3><p>Maize and other agricultural commodities for bulk trade.</p><a class="btn go2" href="/products/" data-c="Pulses &amp; agro" data-q="">View details</a></div></article>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="home" id="ship" class="alt"><div class="wrap">
+{% if page|in_pg:"home" %}<section data-pg="home" id="ship" class="alt"><div class="wrap">
 <div class="head rv"><h2>What we ship</h2><p>Three shipment lines, packed for sea freight. Hover or tap a poster to open it.</p></div>
 <div class="pns rv">
 <article class="pn tilt on" tabindex="0" style="--pc:#82201A"><svg viewBox="0 0 240 320" role="img" aria-label="Whole spices and powder poster"><use href="#ps"/></svg><div class="in"><h3>Whole spices and powder</h3><p>Cleaned, graded and packed whole or ground, in bulk bags.</p><div class="pills"><span>Chilli</span><span>Cumin</span><span>Fennel</span><span>Turmeric</span><span>Fenugreek</span><span>Black pepper</span><span>Coriander</span><span>Mustard seed</span></div><a class="btn solid go" href="/products/" data-c="Whole spices & powder">See products</a></div></article>
 <article class="pn tilt" tabindex="0" style="--pc:#6E4219"><svg viewBox="0 0 240 320" role="img" aria-label="Peanuts poster"><use href="#pp"/></svg><div class="in"><h3>Peanuts</h3><p>Bold and java types, in shell or as kernels, in export-grade bags.</p><div class="pills"><span>In shell</span><span>Kernels</span><span>Bold</span><span>Java</span></div><a class="btn solid go" href="/products/" data-c="Peanuts">See products</a></div></article>
 <article class="pn tilt" tabindex="0" style="--pc:#12493A"><svg viewBox="0 0 240 320" role="img" aria-label="Rice poster"><use href="#pr"/></svg><div class="in"><h3>Rice, every type</h3><p>Basmati and non-basmati, packed in bulk bags or retail packs.</p><div class="pills"><span>Basmati</span><span>Non-basmati</span><span>Sella</span><span>Steam</span><span>Sona Masoori</span><span>IR64</span></div><a class="btn solid go" href="/products/" data-c="Rice">See products</a></div></article>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="products" id="products"><div class="wrap">
+{% if page|in_pg:"products" %}<section data-pg="products" id="products"><div class="wrap">
 <div class="head rv"><h2>Our products</h2><p>Search or filter, then add products to your enquiry.</p></div>
 <div class="tools rv"><input id="q" type="search" placeholder="Search products, for example cumin" aria-label="Search products"><div class="chips" id="cats"></div></div>
 <div class="list" id="list">{% for p in products %}<div class="row rv" data-spot data-cat="{{ p.category.name }}" data-n="{{ p.search_text }}" data-name="{{ p.name }}"><div class="ic"><img src="{{ p.image_url }}" alt="" loading="lazy"></div><div><h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a><small>{{ p.category.name }}</small></h3><p>{{ p.description }}</p>{% if p.specification %}<p class="sp">{{ p.specification }}</p>{% endif %}</div><button type="button" class="btn add" aria-pressed="false">Add to enquiry</button></div>{% endfor %}</div>
 <p id="none" hidden>No match. Send us what you need and we will source it.</p>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="products contact" id="enquiry" class="dk"><div class="wrap">
+{% if page|in_pg:"products contact" %}<section data-pg="products contact" id="enquiry" class="dk"><div class="wrap">
 <div class="head rv"><h2>Build your enquiry</h2><p>Fill in the details. The message updates as you type, and you send it with one tap.</p></div>
 <div class="build rv">
 <div class="panel">
@@ -139,9 +147,9 @@
 <div class="acts"><a class="btn solid mag" id="send-wa" target="_blank" rel="noopener" href="/products/#enquiry">Send on WhatsApp</a><a class="btn" id="send-mail" href="/products/#enquiry">Send by email</a></div>
 </div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="about" id="process"><div class="wrap">
+{% if page|in_pg:"about" %}<section data-pg="about" id="process"><div class="wrap">
 <div class="head rv"><h2>How an order moves</h2></div>
 <svg class="route rv" viewBox="0 0 800 160" role="img" aria-label="Route from Patan to Ahmedabad to a Gujarat port to your port">
 <path id="rp" class="base" d="M60 105C180 105 190 50 290 50S440 100 520 95S660 40 740 45"/>
@@ -157,27 +165,27 @@
 <li class="rv" data-spot style="--i:3"><h3>Documents</h3><p>Invoice, packing list and certificates for customs.</p></li>
 <li class="rv" data-spot style="--i:4"><h3>Shipping</h3><p>We book cargo and follow it to your port.</p></li>
 </ol>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="products" id="desk" class="dk"><div class="wrap">
+{% if page|in_pg:"products" %}<section data-pg="products" id="desk" class="dk"><div class="wrap">
 <div class="head rv"><h2>Export desk</h2><p>How we ship from Gujarat to ports around the world.</p></div>
 <div class="dgrid">
 <div class="dkb rv"><h3>Trade terms we work on</h3><dl><dt>EXW</dt><dd>Goods are ready at our premises. You arrange everything from there.</dd><dt>FOB</dt><dd>We clear the goods for export and load them on the vessel at the Indian port.</dd><dt>CIF</dt><dd>We also pay sea freight and insurance to your destination port.</dd></dl></div>
 <div class="dkb rv"><h3>Documents arranged for each shipment</h3><div class="pills"><span>Commercial invoice</span><span>Packing list</span><span>Bill of lading</span><span>Certificate of origin</span><span>Phytosanitary certificate</span></div><p>The exact set depends on the product and your destination country.</p></div>
 <div class="dkb rv"><h3>Packing and loading</h3><div class="pills"><span>Bulk bags</span><span>Retail packs</span><span>20 ft container</span><span>40 ft container</span><span>Part load</span></div></div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="home" id="global"><div class="wrap desk pres">
+{% if page|in_pg:"home" %}<section data-pg="home" id="global"><div class="wrap desk pres">
 <div>
 <div class="head rv"><h2>Exporting to 50+ countries</h2><p>Building strong international partnerships and delivering quality products to customers across the globe.</p></div>
 <div class="pr rv"><div class="st plus" data-spot><b data-n="50">0</b><span>Countries served</span></div><a class="btn solid" href="/products/#enquiry">Build your enquiry</a></div>
 </div>
 <div class="globe rv"><canvas id="gl" role="img" aria-label="Rotating globe with shipping routes from Gujarat"></canvas><small>Drag to turn the globe</small></div>
-</div></section>
+</div></section>{% endif %}
 
 <!-- Show only the registrations Bhavyank Global Exim LLP actually holds. Delete any tile below that does not apply. -->
-<section data-pg="about" id="certs" class="alt"><div class="wrap">
+{% if page|in_pg:"about" %}<section data-pg="about" id="certs" class="alt"><div class="wrap">
 <div class="head rv"><h2>Recognized and certified exporter</h2><p>Our registrations and certifications.</p></div>
 <div class="certs">
 <div class="cert rv" style="--i:0"><div class="lg"><img src="{% static 'img/9ca531c8ad.webp' %}" alt="Logo of the Food Safety and Standards Authority of India" loading="lazy"></div><h3>FSSAI</h3><p>Food Safety and Standards Authority of India</p></div>
@@ -186,9 +194,9 @@
 <div class="cert rv" style="--i:3"><div class="lg"><img src="{% static 'img/9bbea33c2c.webp' %}" alt="IOPEPC logo" loading="lazy"></div><h3>IOPEPC</h3><p>Indian Oilseeds and Produce Export Promotion Council</p></div>
 <div class="cert rv" style="--i:4"><div class="lg"><img src="{% static 'img/fc063edd5b.webp' %}" alt="Spices Board India logo" loading="lazy"></div><h3>Spices Board India</h3><p>Ministry of Commerce and Industry, Government of India</p></div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="gallery" id="gallery" class="dk"><div class="wrap">
+{% if page|in_pg:"gallery" %}<section data-pg="gallery" id="gallery" class="dk"><div class="wrap">
 <div class="head rv"><h2>Global exhibition gallery</h2><p>Connecting globally. Building partnerships. Creating opportunities.</p></div>
 <div class="gal rv">
 <figure><button type="button" data-lb aria-label="Enlarge photo: Global buyer meetings"><img src="{% static 'img/09836b2000.jpg' %}" alt="Exhibitors and visitors sampling spices and exchanging business cards at a trade stand" loading="lazy"></button><figcaption>Global buyer meetings</figcaption></figure>
@@ -196,17 +204,17 @@
 <figure><button type="button" data-lb aria-label="Enlarge photo: Business networking events"><img src="{% static 'img/b9b5ec43d0.jpg' %}" alt="Exhibitors and visitors discussing spice samples at a trade stand" loading="lazy"></button><figcaption>Business networking events</figcaption></figure>
 </div>
 <div class="pills gal-p rv"><span>International trade exhibitions</span><span>Global buyer meetings</span><span>Exhibition stalls and company branding</span><span>Business networking events</span><span>Team participation and event highlights</span></div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="contact" id="brochure"><div class="wrap bro">
+{% if page|in_pg:"contact" %}<section data-pg="contact" id="brochure"><div class="wrap bro">
 <div>
 <div class="head rv"><h2>Download our brochure</h2><p>Our products, packing options and shipping terms in one short PDF you can share with your team.</p></div>
 <a class="btn solid" href="{% static 'brochure.pdf' %}" download>Download brochure (PDF)</a>
 </div>
 <div class="cover rv" aria-hidden="true"><img src="{% static 'img/09797812c1.jpg' %}" alt=""><div><b>Bhavyank Global Exim LLP</b><span>Product brochure</span></div></div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="contact" id="faq" class="alt"><div class="wrap">
+{% if page|in_pg:"contact" %}<section data-pg="contact" id="faq" class="alt"><div class="wrap">
 <div class="head rv"><h2>Questions buyers ask</h2></div>
 <div class="faq rv">
 <details open><summary>How do I get a quote?</summary><p>Add products in the enquiry builder and send it on WhatsApp or email. We will reply with pricing.</p></details>
@@ -215,23 +223,23 @@
 <details><summary>Who prepares the export documents?</summary><p>We do. Invoice, packing list and any certificates your destination needs are prepared by our team.</p></details>
 <details><summary>What if I need something not listed?</summary><p>Send us the product details. We will look for a supplier and tell you what is possible.</p></details>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="about" class="alt" id="leaders"><div class="wrap"><div class="head rv"><h2>Leadership</h2></div><div class="ld rv"><div><b>Nirali B. Brahmbhatt</b><span>Managing Director</span></div><div><b>Bhupendra Thakor</b><span>COO</span></div></div></div></section>
-<section data-pg="gallery" id="gal2s"><div class="wrap"><div class="head rv"><h2>Product gallery</h2><p>Tap a picture to enlarge it.</p></div><div class="pg2" id="gal2">{% for p in products %}<figure><button type="button" aria-label="Enlarge photo: {{ p.name }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy"></button><figcaption>{{ p.name }}</figcaption></figure>{% endfor %}</div></div></section>
-<section data-pg="blog" id="blogs"><div class="wrap"><div class="head rv"><h2>Blog</h2><p>Notes for buyers and importers.</p></div><div class="bl rv" id="bl2">{% for b in posts %}<article>{% if b.image %}<img src="{{ b.image.url }}" alt="" loading="lazy">{% endif %}<small>{{ b.date|date:"j M Y" }}</small><h3><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></h3><p>{{ b.summary }}</p><a href="{{ b.get_absolute_url }}">Read more</a></article>{% empty %}<p>No posts yet.</p>{% endfor %}</div></div></section>
-<section data-pg="product" id="pd">{% if product %}<div class="wrap"><p><a href="/products/">&larr; All products</a></p><div class="pdg"><div class="pdi"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div><div><h1>{{ product.name }}</h1><p class="sp">{{ product.category.name }}</p><p>{{ product.description }}</p><p>{{ product.specification }}</p><p><button class="btn solid" id="pd-add" type="button" data-name="{{ product.name }}">Add to enquiry</button> <a class="btn solid" href="/products/#enquiry">View enquiry</a> <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/91{{ site.wa }}?text={{ wa_text }}">WhatsApp</a></p></div></div></div>{% endif %}</section>
-<section data-pg="post" id="post">{% if post %}<article class="postd"><p><a href="/blog/">&larr; All posts</a></p><small>{{ post.date|date:"j M Y" }}</small><h1>{{ post.title }}</h1>{% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}<div class="full">{{ post.body|linebreaks }}</div></article>{% endif %}</section>
-<section data-pg="contact" id="contact"><div class="wrap">
+{% if page|in_pg:"about" %}<section data-pg="about" class="alt" id="leaders"><div class="wrap"><div class="head rv"><h2>Leadership</h2></div><div class="ld rv"><div><b>Nirali B. Brahmbhatt</b><span>Managing Director</span></div><div><b>Bhupendra Thakor</b><span>COO</span></div></div></div></section>{% endif %}
+{% if page|in_pg:"gallery" %}<section data-pg="gallery" id="gal2s"><div class="wrap"><div class="head rv"><h2>Product gallery</h2><p>Tap a picture to enlarge it.</p></div><div class="pg2" id="gal2">{% for p in products %}<figure><button type="button" aria-label="Enlarge photo: {{ p.name }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy"></button><figcaption>{{ p.name }}</figcaption></figure>{% endfor %}</div></div></section>{% endif %}
+{% if page|in_pg:"blog" %}<section data-pg="blog" id="blogs"><div class="wrap"><div class="head rv"><h2>Blog</h2><p>Notes for buyers and importers.</p></div><div class="bl rv" id="bl2">{% for b in posts %}<article>{% if b.image %}<img src="{{ b.image.url }}" alt="" loading="lazy">{% endif %}<small>{{ b.date|date:"j M Y" }}</small><h3><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></h3><p>{{ b.summary }}</p><a href="{{ b.get_absolute_url }}">Read more</a></article>{% empty %}<p>No posts yet.</p>{% endfor %}</div></div></section>{% endif %}
+{% if page|in_pg:"product" %}<section data-pg="product" id="pd">{% if product %}<div class="wrap"><p><a href="/products/">&larr; All products</a></p><div class="pdg"><div class="pdi"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div><div><h1>{{ product.name }}</h1><p class="sp">{{ product.category.name }}</p><p>{{ product.description }}</p><p>{{ product.specification }}</p><p><button class="btn solid" id="pd-add" type="button" data-name="{{ product.name }}">Add to enquiry</button> <a class="btn solid" href="/products/#enquiry">View enquiry</a> <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/91{{ site.wa }}?text={{ wa_text }}">WhatsApp</a></p></div></div></div>{% endif %}</section>{% endif %}
+{% if page|in_pg:"post" %}<section data-pg="post" id="post">{% if post %}<article class="postd"><p><a href="/blog/">&larr; All posts</a></p><small>{{ post.date|date:"j M Y" }}</small><h1>{{ post.title }}</h1>{% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}<div class="full">{{ post.body|linebreaks }}</div></article>{% endif %}</section>{% endif %}
+{% if page|in_pg:"contact" %}<section data-pg="contact" id="contact"><div class="wrap">
 <div class="head rv"><h2>Our offices</h2></div>
 <div class="offs rv">
 <div class="off" data-spot><h3>Main office, Patan</h3><address>44, Jay Ambe Residency, near New Circuit House, Chansma Highway, Patan 384265</address><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=44%20Jay%20Ambe%20Residency%20Chansma%20Highway%20Patan%20384265">Open in Maps</a></p></div>
 <div class="off" data-spot><h3>Commercial office, Ahmedabad</h3><address>106, Sangath 2 Shopping, Modi Stadium, Sabarmati Road, opposite Motera Metro Station, Ahmedabad 380005</address><p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sangath%202%20Shopping%20Motera%20Metro%20Station%20Ahmedabad%20380005">Open in Maps</a></p></div>
 </div>
 <div class="dir"><span>WhatsApp: <a data-wa href="/contact/"><span id="wa-text"></span></a></span><span>Email: <a id="mail-link" href="/contact/"></a></span></div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="about" id="about-us" class="alt"><div class="wrap">
+{% if page|in_pg:"about" %}<section data-pg="about" id="about-us" class="alt"><div class="wrap">
 <div class="head rv"><h2>About us</h2><p>Who we are and how we work — supplying the best products from India’s best states.</p></div>
 <div class="abt-hero rv">
 <div>
@@ -248,9 +256,9 @@
 <p><b>WhatsApp:</b> <a data-wa href="/contact/">+91 92134 21623</a></p>
 </div>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="privacy" id="privacy"><div class="wrap">
+{% if page|in_pg:"privacy" %}<section data-pg="privacy" id="privacy"><div class="wrap">
 <div class="head rv"><h2>Privacy Policy</h2><p class="upd">Last updated: November 2026</p></div>
 <div class="legal rv">
 <h3>1. Information we collect</h3>
@@ -272,9 +280,9 @@
 <h3>9. Contact</h3>
 <p>Questions about this policy? Reach us at <a href="mailto:Bhavyankllp234@gmail.com">Bhavyankllp234@gmail.com</a> or on WhatsApp at <a data-wa href="/contact/">+91 92134 21623</a>.</p>
 </div>
-</div></section>
+</div></section>{% endif %}
 
-<section data-pg="terms" id="terms" class="alt"><div class="wrap">
+{% if page|in_pg:"terms" %}<section data-pg="terms" id="terms" class="alt"><div class="wrap">
 <div class="head rv"><h2>Terms &amp; Conditions</h2><p class="upd">Last updated: November 2026</p></div>
 <div class="legal rv">
 <h3>1. About these terms</h3>
@@ -298,7 +306,7 @@
 <h3>10. Contact</h3>
 <p>Questions about these terms? Email <a href="mailto:Bhavyankllp234@gmail.com">Bhavyankllp234@gmail.com</a> or WhatsApp <a data-wa href="/contact/">+91 92134 21623</a>.</p>
 </div>
-</div></section>
+</div></section>{% endif %}
 </main>
 
 <footer>
@@ -322,7 +330,6 @@
 
 
 {{ cat_names|json_script:"cat-data" }}
-{{ page_meta|json_script:"meta-data" }}
 <script>var SITE={wa:"{{ site.wa|escapejs }}",phone:"{{ site.phone|escapejs }}",email:"{{ site.email|escapejs }}"};</script>
 <script src="{% static 'js/site.js' %}"></script>
 <script src="{% static 'js/header.js' %}"></script>

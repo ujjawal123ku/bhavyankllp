@@ -9,6 +9,12 @@ from qrcode.image.svg import SvgPathImage
 register = template.Library()
 
 
+@register.filter
+def in_pg(page, pgs):
+    """True when the current page is listed in a data-pg attribute value."""
+    return page in pgs.split()
+
+
 @register.simple_tag
 def qr_svg(size=140):
     """Inline QR code with the company, both leaders and the contact details."""
