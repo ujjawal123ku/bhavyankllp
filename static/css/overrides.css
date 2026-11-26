@@ -1,0 +1,45 @@
+/* Site overrides: cream header, brand, nav buttons, scroll/overflow fixes */
+:root{
+--green-900:#12281e;--green-800:#1f3a2e;--green-100:#e4ece6;
+--gold-500:#c9962e;--gold-600:#a67a1c;--cream:#f6f3ec;--line:#ddd6c6;--radius:10px}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden;overflow-x:clip}
+body{overflow-x:hidden;overflow-x:clip}
+.hero{padding-top:clamp(48px,7vw,76px)}
+.postd,.pdg{padding:0}
+
+header.main{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:30;padding:0;background:var(--cream);border-bottom:1px solid var(--line);transition:transform .35s ease}
+header.main.is-hidden{transform:translateY(-110%)}
+
+header.main .isl{position:static;display:flex!important;align-items:center;gap:24px;width:100%;max-width:1180px;height:76px;margin:0 auto;padding:0 24px;border-radius:0;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--green-800);backdrop-filter:none}
+header.main .brand{display:flex!important;align-items:center;gap:12px;flex:0 1 auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none;text-decoration:none;color:var(--green-800)}
+header.main .brand img{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--gold-500);background:var(--green-800);object-fit:contain;box-shadow:0 6px 16px -8px rgba(18,40,30,.45)}
+header.main .brand span{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--green-800)}
+header.main .brand small{display:block;font-family:"Inter",system-ui,sans-serif;font-size:12px;font-weight:500;line-height:1.2;color:var(--gold-600);letter-spacing:.02em}
+
+header.main .isl nav{position:static;top:auto;left:auto;right:auto;display:flex;flex-direction:row;align-items:center;gap:4px;flex:0 1 auto;margin-left:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+header.main .isl nav a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:var(--radius);white-space:nowrap;text-decoration:none;font:600 15px "Inter",system-ui,sans-serif;color:var(--green-800);background:transparent;border:1px solid transparent;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+header.main .isl nav a:hover{background:var(--green-100);color:var(--green-800);border-color:transparent}
+header.main .isl nav a[aria-current="page"]{background:var(--green-800);color:var(--cream);border-color:transparent}
+header.main .isl nav a.nav__cta{margin-left:12px;background:var(--gold-500);color:var(--green-900);font-weight:600}
+header.main .isl nav a.nav__cta:hover{background:#d8a73c;color:var(--green-900)}
+header.main .isl nav a:focus-visible{outline:3px solid var(--gold-500);outline-offset:2px}
+
+header.main #mb{display:none;width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--line);background:transparent;cursor:pointer;flex:none;position:relative;color:var(--green-800)}
+header.main #mb i{background:var(--green-800)}
+
+@media (max-width:900px){
+header.main .isl{height:72px;padding:0 16px;gap:12px}
+header.main .brand{gap:10px}
+header.main .brand img{width:44px;height:44px}
+header.main .brand span{font-size:17px;max-width:52vw}
+header.main .brand small{font-size:11px}
+header.main #mb{display:grid;place-items:center;width:44px;height:44px}
+header.main .isl nav{position:absolute;top:100%;left:0;right:0;display:none!important;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:12px 24px 20px;border-radius:0;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 18px 34px -20px rgba(18,40,30,.4)}
+header.main .isl nav.open{display:flex!important}
+header.main .isl nav a{padding:14px 16px;border-radius:var(--radius);font-size:16px}
+header.main .isl nav a.nav__cta{margin:8px 0 0;text-align:center}
+}
+@media (max-width:480px){header.main .brand small{display:none}}
+@media (max-width:560px){header.main .isl{padding:0 12px}header.main .brand span{font-size:16px;max-width:48vw}header.main #mb{width:40px;height:40px}}
+@media (max-width:640px){.hero{padding-top:64px}}
+@media (prefers-reduced-motion:reduce){header.main,header.main .isl nav a{transition:none}}

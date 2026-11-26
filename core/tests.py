@@ -1,0 +1,78 @@
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+
+from .models import BlogPost, Category, Product
+
+
+class SiteTests(TestCase):
+    def test_seed_data(self):
+        self.assertEqual(Category.objects.count(), 4)
+        self.assertEqual(Product.objects.count(), 12)
+        self.assertEqual(BlogPost.objects.count(), 3)
+
+    def test_pages_render(self):
+        for name in ["home", "about", "products", "gallery", "blog", "contact", "privacy", "terms"]:
+            r = self.client.get(reverse(name))
+            self.assertEqual(r.status_code, 200, name)
+            self.assertContains(r, 'data-page="%s"' % name)
+            self.assertContains(r, "Bhavyank Global Exim LLP")
+
+    def test_product_and_blog_detail(self):
+        p = Product.objects.get(name="Turmeric")
+        r = self.client.get(p.get_absolute_url())
+        self.assertContains(r, "<h1>Turmeric</h1>", html=False)
+        b = BlogPost.objects.first()
+        self.assertContains(self.client.get(b.get_absolute_url()), b.title)
+
+    def test_inactive_product_hidden(self):
+        p = Product.objects.get(name="Rice")
+        p.is_active = False
+        p.save()
+        self.assertEqual(self.client.get(p.get_absolute_url()).status_code, 404)
+        self.assertNotContains(self.client.get(reverse("products")), 'data-name="Rice"')
+
+    def test_dynamic_product_and_order(self):
+        c = Category.objects.first()
+        Product.objects.create(name="Test Item", category=c, description="x", order=1)
+        Product.objects.filter(name="Rice").update(order=30)
+        html = self.client.get(reverse("products")).content.decode()
+        self.assertLess(html.index('data-name="Test Item"'), html.index('data-name="Rice"'))
+        self.assertLess(html.index('data-name="Chilli"'), html.index('data-name="Rice"'))
+
+    def test_art_svg_and_seo(self):
+        r = self.client.get(reverse("product_art", args=["chilli"]))
+        self.assertEqual(r["Content-Type"], "image/svg+xml")
+        self.assertIn(b"<svg", r.content)
+        self.assertContains(self.client.get(reverse("robots")), "Sitemap:")
+        self.assertContains(self.client.get(reverse("sitemap")), "/products/turmeric/")
+
+    def test_qr_and_leaders_in_page(self):
+        r = self.client.get(reverse("home"))
+        self.assertContains(r, "QR code with contact details")
+        self.assertContains(r, "Nirali B. Brahmbhatt")
+        self.assertContains(r, "Bhupendra Thakor")
+
+    def test_admin_requires_login(self):
+        r = self.client.get("/admin/")
+        self.assertEqual(r.status_code, 302)
+        User = get_user_model()
+        User.objects.create_superuser("boss", "b@x.com", "a-long-secret-123")
+        self.client.login(username="boss", password="a-long-secret-123")
+        for m in ["category", "product", "blogpost"]:
+            self.assertEqual(self.client.get("/admin/core/%s/" % m).status_code, 200)
+
+    def test_move_to_top_action(self):
+        from django.contrib.admin.sites import site
+        ma = site._registry[Product]
+        ma.move_to_top(None, Product.objects.filter(name__in=["Peanuts", "Millet"]))
+        names = list(Product.objects.values_list("name", flat=True))
+        self.assertEqual(set(names[:2]), {"Peanuts", "Millet"})
+
+    def test_every_product_has_a_picture_file(self):
+        import os
+        from django.conf import settings
+        for p in Product.objects.all():
+            self.assertTrue(p.image_url.startswith("/static/img/"), p.name)
+            rel = p.image_url.replace("/static/", "")
+            self.assertTrue(os.path.exists(os.path.join(settings.BASE_DIR, "static", rel)), p.name)
