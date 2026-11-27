@@ -7,13 +7,10 @@ from django.utils import timezone
 from django.utils.text import slugify
 from PIL import Image
 
-# Photos that shipped with the original design, used until an image is uploaded in the admin.
-STATIC_PHOTOS = {
-    "rice": "img/rice.jpg", "millet": "img/millet.jpg",   # photos from the original design
-    **{s: "img/products/%s.jpg" % s for s in (            # rendered pictures made for this site
-        "chilli", "cumin", "fennel", "turmeric", "fenugreek", "black-pepper",
-        "coriander", "mustard-seed", "makhana", "peanuts")},
-}
+# Real product photos kept in static/img/products/, used until an image is uploaded in the admin.
+STATIC_PHOTOS = {s: "img/products/%s.jpg" % s for s in (
+    "rice", "chilli", "cumin", "fennel", "turmeric", "fenugreek", "makhana",
+    "black-pepper", "coriander", "mustard-seed", "millet", "peanuts")}
 
 
 def shrink(field, max_side=1400):
