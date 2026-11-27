@@ -67,7 +67,7 @@ if(!still){if("IntersectionObserver" in window)new IntersectionObserver(function
 /* mouse: magnetic buttons, spotlight on rows and cards, 3D tilt */
 var mags=[].slice.call(document.querySelectorAll(".mag"));
 if(fine&&!still)addEventListener("pointermove",function(e){mags.forEach(function(b){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.transform=Math.hypot(dx,dy)<90?"translate("+dx*.25+"px,"+dy*.35+"px)":""})},{passive:true});
-addEventListener("pointermove",function(e){var s=e.target.closest&&e.target.closest("[data-spot]");if(s){var r=s.getBoundingClientRect();s.style.setProperty("--x",e.clientX-r.left+"px");s.style.setProperty("--y",e.clientY-r.top+"px")}}},{passive:true});
+addEventListener("pointermove",function(e){var s=e.target.closest&&e.target.closest("[data-spot]");if(s){var r=s.getBoundingClientRect();s.style.setProperty("--x",e.clientX-r.left+"px");s.style.setProperty("--y",e.clientY-r.top+"px")}},{passive:true});
 document.querySelectorAll(".tilt").forEach(function(el){if(!fine||still)return;
 el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(900px) rotateY("+x*8+"deg) rotateX("+-y*8+"deg)";el.style.setProperty("--gx",(x+.5)*100+"%");el.style.setProperty("--gy",(y+.5)*100+"%")});
 el.addEventListener("pointerleave",function(){el.style.transform=""})});
