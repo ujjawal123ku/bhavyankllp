@@ -100,7 +100,7 @@ section.dk .head p{color:#436353!important}
 
 /* Lighten Hero Banner & Footer (deep rich forest green for solid grounding) */
 .hero{background:radial-gradient(1000px 520px at 78% 8%,#38a176,#237b56 70%)!important}
-footer{background:#0e3124!important;color:#d1ded6!important}
+footer{background:#2f7a58!important;color:#e8f2ec!important}
 footer .copy{border-top:1px solid rgba(255,255,255,.12)!important}
 
 /* Blog Card Enhancements & Non-Image Fallback Handling */
