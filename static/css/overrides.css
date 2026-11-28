@@ -61,3 +61,44 @@ header.main .isl nav a.nav__cta{margin:8px 0 0;text-align:center}
 .terms-table .chk{text-align:center;color:#4fb8af;font-weight:bold;font-size:16px}
 .terms-table .dash{text-align:center;opacity:.35}
 
+/* Light Green Modern Theme across heavy dark sections */
+section.dk{background:linear-gradient(145deg,#eef7f2 0%,#dfeeec 50%,#d5e7dd 100%)!important;color:var(--ink)!important;border-top:1px solid #cce0d4;border-bottom:1px solid #cce0d4}
+section.dk .head h2{color:#123d2e!important}
+section.dk .head p{color:#436353!important}
+
+/* Enquiry Section: Clean Light Green Palette */
+#enquiry.dk{background:radial-gradient(1200px 600px at 50% 0%,#f4faf6 0%,#e1f0e7 60%,#d3e6db 100%)!important}
+#enquiry .panel{background:#ffffff!important;color:var(--ink)!important;border:1px solid #cee0d5!important;box-shadow:0 10px 30px rgba(18,50,36,.06)!important}
+#enquiry .panel.r{background:#ffffff!important;color:var(--ink)!important;border:1px solid #cee0d5!important;box-shadow:0 10px 30px rgba(18,50,36,.06)!important}
+#enquiry .panel.r b{color:#123d2e!important}
+#enquiry .paper{background:#faf8f3!important;border:1px dashed #d5be86!important;color:#2a332e!important}
+#enquiry input,#enquiry select,#enquiry textarea{background:#fbfdfc!important;border:1.5px solid #c8ded1!important;color:#1c2420!important}
+#enquiry input:focus,#enquiry select:focus,#enquiry textarea:focus{border-color:#2b845f!important;background:#ffffff!important;outline:none;box-shadow:0 0 0 3px rgba(43,132,95,.15)!important}
+#enquiry #sel span{background:#2b845f!important;color:#ffffff!important}
+#enquiry #send-mail{border-color:#2b845f;color:#123d2e}
+#enquiry #send-mail:hover{background:#e7f3ec}
+
+/* Floating cart & highlights */
+.cart{background:#257b56!important;color:#ffffff!important;border:2px solid #e2ba60!important;box-shadow:0 8px 24px rgba(20,60,40,.25)!important}
+
+/* Export Desk Section in Light Green */
+#desk.dk .dkb{border-top:1px solid #cee0d5!important;color:#1c2420!important}
+#desk.dk .dkb h3{color:#123d2e!important}
+#desk.dk .dkb p{color:#456555!important}
+#desk.dk dl dt{color:#8c6819!important}
+#desk.dk dl dd{color:#2a4034!important}
+#desk.dk .terms-table-wrap{background:#ffffff!important;border:1px solid #cee0d5!important;box-shadow:0 8px 24px rgba(18,50,36,.04)!important}
+#desk.dk .terms-table th{background:#f0f7f3!important;color:#123d2e!important;border-bottom:2px solid #c9a04a!important}
+#desk.dk .terms-table td{color:#233129!important;border-bottom:1px solid #eef3ef!important}
+#desk.dk .terms-table .chk{color:#20875b!important;font-weight:800}
+#desk.dk .terms-table .dash{color:#9ab0a3!important}
+
+/* Gallery Section in Light Green */
+#gallery.dk{background:linear-gradient(135deg,#eef7f2 0%,#dfeee5 100%)!important}
+#gallery.dk .gal-p span{background:#ffffff!important;color:#1d4636!important;border:1px solid #c8ded1!important}
+#gallery.dk figcaption{color:#123d2e!important}
+
+/* Lighten Hero Banner & Footer */
+.hero{background:radial-gradient(1000px 520px at 78% 8%,#38a176,#237b56 70%)!important}
+footer{background:#18523d!important;color:#e4ece7!important}
+
