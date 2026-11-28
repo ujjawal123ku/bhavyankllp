@@ -98,7 +98,8 @@ section.dk .head p{color:#436353!important}
 #gallery.dk .gal-p span{background:#ffffff!important;color:#1d4636!important;border:1px solid #c8ded1!important}
 #gallery.dk figcaption{color:#123d2e!important}
 
-/* Lighten Hero Banner & Footer */
+/* Lighten Hero Banner & Footer (deep rich forest green for solid grounding) */
 .hero{background:radial-gradient(1000px 520px at 78% 8%,#38a176,#237b56 70%)!important}
-footer{background:#18523d!important;color:#e4ece7!important}
+footer{background:#0e3124!important;color:#d1ded6!important}
+footer .copy{border-top:1px solid rgba(255,255,255,.12)!important}
 
