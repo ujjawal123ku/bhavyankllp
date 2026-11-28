@@ -125,3 +125,18 @@ class BlogPost(models.Model):
     def summary(self):
         t = " ".join(self.body.split())
         return t if len(t) <= 170 else t[:170].rsplit(" ", 1)[0] + "…"
+
+    @property
+    def image_url(self):
+        from django.templatetags.static import static
+        if self.image:
+            try:
+                if self.image.storage.exists(self.image.name):
+                    return self.image.url
+            except Exception:
+                pass
+        static_rel = "img/blog/%s.jpg" % self.slug
+        from django.conf import settings
+        if (settings.BASE_DIR / "static" / static_rel).exists():
+            return static(static_rel)
+        return ""

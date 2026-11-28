@@ -104,7 +104,7 @@ def product_detail(request, slug):
 
 def post_detail(request, slug):
     b = get_object_or_404(BlogPost, slug=slug, is_published=True)
-    img = request.build_absolute_uri(b.image.url) if b.image else None
+    img = request.build_absolute_uri(b.image_url) if b.image_url else None
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b.title,
          "description": b.summary, "image": img, "datePublished": b.date.isoformat(),
