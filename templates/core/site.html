@@ -79,14 +79,14 @@
 <div class="cs" id="cs" aria-hidden="true"><svg viewBox="0 0 300 140"><use href="#sh"/></svg></div>
 </div>{% endif %}
 
-{% if page|in_pg:"home" %}<div class="mq" data-pg="home" aria-hidden="true"><div><span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦<span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Makhana</span>✦<span>Millet</span>✦</div></div>{% endif %}
+{% if page|in_pg:"home" %}<div class="mq" data-pg="home" aria-hidden="true"><div><span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Millets &amp; grains</span>✦<span>Pulses</span>✦<span>Makhana</span>✦<span>Bag department</span>✦<span>Basmati rice</span>✦<span>Non-basmati rice</span>✦<span>Whole spices</span>✦<span>Spice powders</span>✦<span>Peanuts</span>✦<span>Millets &amp; grains</span>✦<span>Pulses</span>✦<span>Makhana</span>✦<span>Bag department</span>✦</div></div>{% endif %}
 
 {% if page|in_pg:"home about" %}<section data-pg="home about" id="about"><div class="wrap">
 <div class="head rv"><h2>One team from Gujarat’s farms to your port</h2></div>
 <p class="abt rv">Bhavyank Global Exim LLP is based in Patan, Gujarat, with a commercial office in Ahmedabad. We work with farms, mills and processors across the region and stay with your order from the first enquiry to delivery at port. We supply premium products sourced from India’s best producing states and support both export and import requirements.</p>
 <div class="rings">
 <div class="st tilt rv" data-spot style="--i:0"><b data-n="2">0</b><span>Offices in Gujarat</span></div>
-<div class="st tilt rv" data-spot style="--i:1"><b data-n="17">0</b><span>Export products</span></div>
+<div class="st tilt rv" data-spot style="--i:1"><b data-n="20">0</b><span>Export products</span></div>
 <div class="st tilt rv" data-spot style="--i:2"><b data-n="5">0</b><span>Steps from enquiry to port</span></div>
 </div>
 </div></section>{% endif %}
@@ -126,7 +126,7 @@
 {% if page|in_pg:"products" %}<section data-pg="products" id="products"><div class="wrap">
 <div class="head rv"><h2>Our products</h2><p>Search or filter, then add products to your enquiry.</p></div>
 <div class="tools rv"><input id="q" type="search" placeholder="Search products, for example cumin" aria-label="Search products"><div class="chips" id="cats"></div></div>
-<div class="list" id="list">{% for p in products %}<div class="row rv" data-spot data-cat="{{ p.category.name }}" data-n="{{ p.search_text }}" data-name="{{ p.name }}"><div class="ic"><img src="{{ p.image_url }}" alt="" loading="lazy"></div><div><h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a><small>{{ p.category.name }}</small></h3><p>{{ p.description }}</p>{% if p.specification %}<p class="sp">{{ p.specification }}</p>{% endif %}</div><button type="button" class="btn add" aria-pressed="false">Add to enquiry</button></div>{% endfor %}</div>
+<div class="list" id="list">{% for p in products %}<div class="row rv" data-spot data-cat="{{ p.category.name }}" data-n="{{ p.search_text }}" data-name="{{ p.name }}"><div class="ic"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy"></div><div><h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a><small>{{ p.category.name }}{% if p.hs_code %} &bull; HS {{ p.hs_code }}{% endif %}</small></h3><p>{{ p.description }}</p>{% if p.varieties %}<p class="vf"><strong>Forms &amp; varieties:</strong> {{ p.varieties }}</p>{% endif %}{% if p.specification %}<p class="sp"><strong>Specifications:</strong> {{ p.specification }}</p>{% endif %}</div><button type="button" class="btn add" aria-pressed="false">Add to enquiry</button></div>{% endfor %}</div>
 <p id="none" hidden>No match. Send us what you need and we will source it.</p>
 </div></section>{% endif %}
 
@@ -135,11 +135,15 @@
 <div class="build rv">
 <div class="panel">
 <div><b>Products</b><div id="sel"></div></div>
-<div class="two"><label>Your name<input id="f-name" autocomplete="name"></label><label>Country<input id="f-country" autocomplete="country-name"></label></div>
-<div class="two"><label>Trade terms<select id="f-inco"><option value="">Not sure</option><option>FOB</option><option>CIF</option><option>EXW</option></select></label>
-<label>Shipment size<select id="f-size"><option value="">Not sure</option><option>20 ft container</option><option>40 ft container</option><option>Part load</option></select></label></div>
-<label>Quantity and notes<textarea id="f-note" rows="3" placeholder="For example: 25 tonnes, packed in 50 kg bags"></textarea></label>
-<label>Your email (optional)<input id="f-email" type="email" autocomplete="email" placeholder="you@company.com"></label>
+<div class="two"><label>Your name<input id="f-name" autocomplete="name" placeholder="Full name"></label><label>Company name<input id="f-company" autocomplete="organization" placeholder="Your company"></label></div>
+<div class="two"><label>Your email<input id="f-email" type="email" autocomplete="email" placeholder="you@company.com"></label><label>Phone / WhatsApp<input id="f-phone" type="tel" autocomplete="tel" placeholder="+91 / +1 / +971..."></label></div>
+<div class="two"><label>Destination country<input id="f-country" autocomplete="country-name" placeholder="e.g. UAE, UK, USA"></label><label>Destination port<input id="f-port" placeholder="e.g. Jebel Ali, Felixstowe"></label></div>
+<div class="three">
+<label>Trade terms<select id="f-inco"><option value="">Not sure</option><option>FOB</option><option>CIF</option><option>EXW</option></select></label>
+<label>Packing type<select id="f-packing"><option value="">Not sure</option><option>Bulk bags</option><option>Retail packs</option></select></label>
+<label>Shipment size<select id="f-size"><option value="">Not sure</option><option>20 ft container</option><option>40 ft container</option><option>Part load</option></select></label>
+</div>
+<label>Quantity and notes<textarea id="f-note" rows="3" placeholder="For example: 25 tonnes, packed in 50 kg bags, grade specifications"></textarea></label>
 </div>
 <div class="panel r">
 <b>Your message</b>
@@ -159,11 +163,11 @@
 <g><use href="#sh" x="-38" y="-32" width="76" height="35"/><animateMotion dur="10s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion></g>
 </svg>
 <ol class="steps">
-<li class="rv" data-spot style="--i:0"><h3>Enquiry</h3><p>Tell us the product, quantity and destination.</p></li>
-<li class="rv" data-spot style="--i:1"><h3>Quote and samples</h3><p>We share pricing and arrange samples.</p></li>
-<li class="rv" data-spot style="--i:2"><h3>Order and packing</h3><p>Goods are sourced, checked and packed to your spec.</p></li>
-<li class="rv" data-spot style="--i:3"><h3>Documents</h3><p>Invoice, packing list and certificates for customs.</p></li>
-<li class="rv" data-spot style="--i:4"><h3>Shipping</h3><p>We book cargo and follow it to your port.</p></li>
+<li class="rv" data-spot style="--i:0"><h3>01. Enquiry &amp; Requirements</h3><p>Understand buyer requirements, product specifications, quantity and destination expectations.</p></li>
+<li class="rv" data-spot style="--i:1"><h3>02. Sourcing &amp; Supplier Network</h3><p>Direct sourcing through certified farms, mills, processors and trusted suppliers across India.</p></li>
+<li class="rv" data-spot style="--i:2"><h3>03. Quality &amp; Documentation</h3><p>Rigorous quality checks, specifications verification, phytosanitary checks and export paperwork.</p></li>
+<li class="rv" data-spot style="--i:3"><h3>04. Packaging &amp; Logistics</h3><p>Export-ready hygienic bulk or retail packaging, container planning and transport to port.</p></li>
+<li class="rv" data-spot style="--i:4"><h3>05. Shipment &amp; Port Delivery</h3><p>Customs clearance at Indian ports (Mundra/Kandla) and reliable sea freight to your destination port.</p></li>
 </ol>
 </div></section>{% endif %}
 
@@ -173,6 +177,26 @@
 <div class="dkb rv"><h3>Trade terms we work on</h3><dl><dt>EXW</dt><dd>Goods are ready at our premises. You arrange everything from there.</dd><dt>FOB</dt><dd>We clear the goods for export and load them on the vessel at the Indian port.</dd><dt>CIF</dt><dd>We also pay sea freight and insurance to your destination port.</dd></dl></div>
 <div class="dkb rv"><h3>Documents arranged for each shipment</h3><div class="pills"><span>Commercial invoice</span><span>Packing list</span><span>Bill of lading</span><span>Certificate of origin</span><span>Phytosanitary certificate</span></div><p>The exact set depends on the product and your destination country.</p></div>
 <div class="dkb rv"><h3>Packing and loading</h3><div class="pills"><span>Bulk bags</span><span>Retail packs</span><span>20 ft container</span><span>40 ft container</span><span>Part load</span></div></div>
+</div>
+<div class="terms-table-wrap rv">
+<table class="terms-table">
+<thead>
+<tr>
+<th>What we handle</th>
+<th style="text-align:center;">EXW</th>
+<th style="text-align:center;">FOB</th>
+<th style="text-align:center;">CIF</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Goods ready at our premises</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td></tr>
+<tr><td>Export clearance in India</td><td class="dash">—</td><td class="chk">✓</td><td class="chk">✓</td></tr>
+<tr><td>Loading on vessel at Indian port</td><td class="dash">—</td><td class="chk">✓</td><td class="chk">✓</td></tr>
+<tr><td>Sea freight to destination port</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td></tr>
+<tr><td>Marine insurance to destination port</td><td class="dash">—</td><td class="dash">—</td><td class="chk">✓</td></tr>
+<tr><td>Import clearance &amp; delivery beyond port</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+</tbody>
+</table>
 </div>
 </div></section>{% endif %}
 
@@ -228,7 +252,7 @@
 {% if page|in_pg:"about" %}<section data-pg="about" class="alt" id="leaders"><div class="wrap"><div class="head rv"><h2>Leadership</h2></div><div class="ld rv"><div><b>Nirali B. Brahmbhatt</b><span>Managing Director</span></div><div><b>Bhupendra Thakor</b><span>COO</span></div></div></div></section>{% endif %}
 {% if page|in_pg:"gallery" %}<section data-pg="gallery" id="gal2s"><div class="wrap"><div class="head rv"><h2>Product gallery</h2><p>Tap a picture to enlarge it.</p></div><div class="pg2" id="gal2">{% for p in products %}<figure><button type="button" aria-label="Enlarge photo: {{ p.name }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy"></button><figcaption>{{ p.name }}</figcaption></figure>{% endfor %}</div></div></section>{% endif %}
 {% if page|in_pg:"blog" %}<section data-pg="blog" id="blogs"><div class="wrap"><div class="head rv"><h2>Blog</h2><p>Notes for buyers and importers.</p></div><div class="bl rv" id="bl2">{% for b in posts %}<article>{% if b.image %}<img src="{{ b.image.url }}" alt="" loading="lazy">{% endif %}<small>{{ b.date|date:"j M Y" }}</small><h3><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></h3><p>{{ b.summary }}</p><a href="{{ b.get_absolute_url }}">Read more</a></article>{% empty %}<p>No posts yet.</p>{% endfor %}</div></div></section>{% endif %}
-{% if page|in_pg:"product" %}<section data-pg="product" id="pd">{% if product %}<div class="wrap"><p><a href="/products/">&larr; All products</a></p><div class="pdg"><div class="pdi"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div><div><h1>{{ product.name }}</h1><p class="sp">{{ product.category.name }}</p><p>{{ product.description }}</p><p>{{ product.specification }}</p><p><button class="btn solid" id="pd-add" type="button" data-name="{{ product.name }}">Add to enquiry</button> <a class="btn solid" href="/products/#enquiry">View enquiry</a> <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/91{{ site.wa }}?text={{ wa_text }}">WhatsApp</a></p></div></div></div>{% endif %}</section>{% endif %}
+{% if page|in_pg:"product" %}<section data-pg="product" id="pd">{% if product %}<div class="wrap"><p><a href="/products/">&larr; All products</a></p><div class="pdg"><div class="pdi"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div><div><h1>{{ product.name }}</h1><p class="sp">{{ product.category.name }}{% if product.hs_code %} &bull; HS Heading {{ product.hs_code }}{% endif %}</p><p>{{ product.description }}</p><dl>{% if product.varieties %}<dt>Forms &amp; Varieties</dt><dd>{{ product.varieties }}</dd>{% endif %}{% if product.specification %}<dt>Specifications</dt><dd>{{ product.specification }}</dd>{% endif %}<dt>Packing Options</dt><dd>{{ product.packing }}</dd><dt>Container Loading</dt><dd>{{ product.loading }}</dd><dt>Trade Terms</dt><dd>{{ product.trade_terms }}</dd></dl><p><button class="btn solid" id="pd-add" type="button" data-name="{{ product.name }}">Add to enquiry</button> <a class="btn solid" href="/products/#enquiry">View enquiry</a> <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/91{{ site.wa }}?text={{ wa_text }}">WhatsApp</a></p></div></div></div>{% endif %}</section>{% endif %}
 {% if page|in_pg:"post" %}<section data-pg="post" id="post">{% if post %}<article class="postd"><p><a href="/blog/">&larr; All posts</a></p><small>{{ post.date|date:"j M Y" }}</small><h1>{{ post.title }}</h1>{% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}<div class="full">{{ post.body|linebreaks }}</div></article>{% endif %}</section>{% endif %}
 {% if page|in_pg:"contact" %}<section data-pg="contact" id="contact"><div class="wrap">
 <div class="head rv"><h2>Our offices</h2></div>

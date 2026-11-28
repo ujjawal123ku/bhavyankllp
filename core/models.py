@@ -9,8 +9,10 @@ from PIL import Image
 
 # Real product photos kept in static/img/products/, used until an image is uploaded in the admin.
 STATIC_PHOTOS = {s: "img/products/%s.jpg" % s for s in (
-    "rice", "chilli", "cumin", "fennel", "turmeric", "fenugreek", "makhana",
-    "black-pepper", "coriander", "mustard-seed", "millet", "peanuts")}
+    "rice", "basmati-rice", "non-basmati-rice", "chilli", "cumin", "fennel",
+    "turmeric", "fenugreek", "black-pepper", "coriander", "mustard-seed",
+    "millet", "sorghum", "barley", "quinoa", "peanuts", "pulses",
+    "makhana", "maize", "jute-bag", "pp-bag")}
 
 
 def shrink(field, max_side=1400):
@@ -53,6 +55,11 @@ class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     description = models.TextField(blank=True)
     specification = models.CharField(max_length=600, blank=True, default="Specifications shared on request.")
+    hs_code = models.CharField("HS code", max_length=30, blank=True, help_text="e.g. 1006, 0904, 6305")
+    varieties = models.CharField(max_length=255, blank=True, help_text="Forms and varieties available.")
+    packing = models.CharField(max_length=255, blank=True, default="Bulk bags or retail packs")
+    loading = models.CharField(max_length=255, blank=True, default="20 ft or 40 ft container, or part load")
+    trade_terms = models.CharField(max_length=120, blank=True, default="EXW, FOB or CIF")
     image = models.ImageField(upload_to="products/", blank=True, help_text="Optional. A drawing is shown if empty.")
     order = models.PositiveIntegerField(default=0, help_text="Position in the product list. Lower numbers first.")
     is_active = models.BooleanField("show on site", default=True)
@@ -83,7 +90,8 @@ class Product(models.Model):
 
     @property
     def search_text(self):
-        return ("%s %s %s %s" % (self.name, self.category.name, self.description, self.specification)).lower()
+        parts = [self.name, self.category.name, self.description, self.specification, self.hs_code, self.varieties]
+        return " ".join(p for p in parts if p).lower()
 
 
 class BlogPost(models.Model):

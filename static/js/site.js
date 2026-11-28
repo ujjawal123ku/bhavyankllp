@@ -30,21 +30,31 @@ p.querySelector(".go").addEventListener("click",function(e){if(grid){$("q").valu
 function toast(t){var e=$("toast");e.textContent=t;e.className="show";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},1800)}
 function toggle(n){var i=pick.indexOf(n);if(i>-1){pick.splice(i,1)}else{pick.push(n);toast(n+" added to your enquiry")}render();try{sessionStorage.setItem("pick",JSON.stringify(pick))}catch(x){}}
 /* enquiry builder */
-function msg(){var v=function(i){return $(i).value.trim()},L=["Hello Bhavyank Global Exim,"];
-L.push("I am "+(v("f-name")||"[your name]")+" from "+(v("f-country")||"[your country]")+"."+(v("f-email")?" My email: "+v("f-email")+".":""));
+function msg(){var v=function(i){var el=$(i);return el?el.value.trim():""},L=["Hello Bhavyank Global Exim,"];
+var who="I am "+(v("f-name")||"[your name]");
+if(v("f-company"))who+=" from "+v("f-company");
+if(v("f-country"))who+=" in "+v("f-country");
+who+=".";
+if(v("f-email"))who+=" Email: "+v("f-email")+".";
+if(v("f-phone"))who+=" Phone/WA: "+v("f-phone")+".";
+L.push(who);
 L.push("Products: "+(pick.length?pick.join(", "):"[choose products]"));
-if(v("f-inco"))L.push("Trade terms: "+v("f-inco"));if(v("f-size"))L.push("Shipment size: "+v("f-size"));if(v("f-note"))L.push("Notes: "+v("f-note"));
+if(v("f-port"))L.push("Destination port: "+v("f-port"));
+if(v("f-inco"))L.push("Trade terms: "+v("f-inco"));
+if(v("f-packing"))L.push("Packing: "+v("f-packing"));
+if(v("f-size"))L.push("Shipment size: "+v("f-size"));
+if(v("f-note"))L.push("Notes: "+v("f-note"));
 L.push("Please share your best quote.");return L.join("\n")}
 function render(){if(grid){[].forEach.call(grid.children,function(c){var on=pick.indexOf(c.dataset.name)>-1,b=c.querySelector(".add");b.setAttribute("aria-pressed",on);b.textContent=on?"Added":"Add to enquiry"})}
 var s=$("sel");if(s){s.innerHTML=pick.length?"":"<em>Nothing chosen yet. Add products above.</em>";
 pick.forEach(function(n){var e=document.createElement("span");e.textContent=n;var b=document.createElement("button");b.type="button";b.textContent="×";b.setAttribute("aria-label","Remove "+n);b.onclick=function(){toggle(n)};e.appendChild(b);s.appendChild(e)})}
 var ct=$("cart");if(ct){ct.hidden=!pick.length;$("cn").textContent=pick.length}
 var pv=$("pv");if(pv){var m=msg();pv.textContent=m;$("send-wa").href=base+encodeURIComponent(m);$("send-mail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Export enquiry")+"&body="+encodeURIComponent(m)}}
-if($("f-name"))["f-name","f-country","f-email","f-inco","f-size","f-note"].forEach(function(i){$(i).oninput=render;$(i).onchange=render});
+["f-name","f-company","f-email","f-phone","f-country","f-port","f-inco","f-packing","f-size","f-note"].forEach(function(i){var el=$(i);if(el){el.oninput=render;el.onchange=render}});
 if($("send-mail"))$("send-mail").onclick=async function(e){e.preventDefault();var b=this;
-if(!$("f-name").value.trim()){toast("Please enter your name first");$("f-name").focus();return}
+if(!$("f-name")||!$("f-name").value.trim()){toast("Please enter your name first");if($("f-name"))$("f-name").focus();return}
 b.textContent="Sending…";b.style.pointerEvents="none";
-var data={access_key:"19d035c9-ad98-42d9-bfbe-e36e44d7f8db",subject:"New export enquiry — "+($("f-name").value.trim()||"Website"),from_name:$("f-name").value.trim()||"Website enquiry",email:$("f-email").value.trim(),phone:"",message:$("pv").textContent};
+var data={access_key:"19d035c9-ad98-42d9-bfbe-e36e44d7f8db",subject:"New export enquiry — "+($("f-name").value.trim()||"Website"),from_name:$("f-name").value.trim()||"Website enquiry",email:$("f-email")?$("f-email").value.trim():"",phone:$("f-phone")?$("f-phone").value.trim():"",message:$("pv").textContent};
 try{var r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});var j=await r.json();
 if(j.success){toast("Enquiry sent! We will reply soon.");b.textContent="Sent ✓"}
 else throw new Error(j.message||"failed")}catch(x){toast("Could not send — please use WhatsApp or email");b.textContent="Send by email";b.style.pointerEvents=""}};

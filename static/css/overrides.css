@@ -43,3 +43,21 @@ header.main .isl nav a.nav__cta{margin:8px 0 0;text-align:center}
 @media (max-width:560px){header.main .isl{padding:0 12px}header.main .brand span{font-size:16px;max-width:48vw}header.main #mb{width:40px;height:40px}}
 @media (max-width:640px){.hero{padding-top:64px}}
 @media (prefers-reduced-motion:reduce){header.main,header.main .isl nav a{transition:none}}
+
+/* Catalog 2026 additions: form layouts, badges, product details, trade terms table */
+.three{display:grid;gap:14px;grid-template-columns:1fr 1fr 1fr}
+@media (max-width:768px){.three{grid-template-columns:1fr}}
+.sp-badge{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(201,160,74,.2);color:#a67a1c;font-size:.8rem;font-weight:700;margin-left:6px;vertical-align:middle}
+.row .vf{font-size:.88rem;color:var(--mute);margin-top:4px}
+.row .sp{font-size:.84rem;color:#555;margin-top:2px}
+.pdg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;font-size:.95rem;background:var(--cream);padding:14px 18px;border-radius:12px;border:1px solid var(--line)}
+.pdg dt{font-weight:700;color:var(--green-900)}
+.pdg dd{margin:0;color:var(--green-800)}
+.terms-table-wrap{overflow-x:auto;margin-top:24px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);padding:12px}
+.terms-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;color:#f6f3ec}
+.terms-table th{padding:12px 14px;border-bottom:2px solid var(--gold-500);color:#f3e3b5;font-weight:700}
+.terms-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.terms-table tr:last-child td{border-bottom:0}
+.terms-table .chk{text-align:center;color:#4fb8af;font-weight:bold;font-size:16px}
+.terms-table .dash{text-align:center;opacity:.35}
+

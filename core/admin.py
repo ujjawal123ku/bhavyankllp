@@ -22,11 +22,11 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("thumb", "name", "category", "order", "is_active")
+    list_display = ("thumb", "name", "category", "hs_code", "order", "is_active")
     list_display_links = ("thumb", "name")
     list_editable = ("order", "is_active")
     list_filter = ("category", "is_active")
-    search_fields = ("name", "description")
+    search_fields = ("name", "description", "hs_code", "varieties")
     prepopulated_fields = {"slug": ("name",)}
     actions = ["move_to_top", "hide", "show"]
     save_on_top = True

@@ -3,7 +3,12 @@ from html import escape
 
 ART = {
     "rice": ("e", 11, 3.6, ("#F6F0DC", "#EDE3C4", "#FFFBEA")),
+    "basmati rice": ("e", 12, 3.4, ("#F6F0DC", "#EDE3C4", "#FFFBEA")),
+    "non-basmati rice": ("e", 10, 3.8, ("#ECE4CE", "#DFD4B8", "#F5EFE0")),
     "millet": ("c", 4.2, 4.2, ("#E3C46B", "#D1A94A", "#EFD58A")),
+    "sorghum": ("c", 6.5, 6.5, ("#EAE4D2", "#D8CEB8", "#FAF6EB")),
+    "barley": ("e", 11, 4.5, ("#D2B77B", "#BFA060", "#E3CA92")),
+    "quinoa": ("c", 3.8, 3.8, ("#E4DECD", "#D2C9B2", "#FAF5E6")),
     "chilli": ("e", 16, 4.6, ("#C8321E", "#A82614", "#E2492C")),
     "cumin": ("e", 8, 2.4, ("#8F6B34", "#7A5A2A", "#A98046")),
     "fennel": ("e", 9, 2.8, ("#9AAA55", "#7F9042", "#B3C26C")),
@@ -14,6 +19,10 @@ ART = {
     "mustard seed": ("c", 3.6, 3.6, ("#D4A817", "#B88F10", "#E6BE33")),
     "makhana": ("c", 11, 11, ("#F4EFE3", "#E4DCC8", "#FFFFFF")),
     "peanuts": ("p", 7, 7, ("#C79A66", "#B58450", "#D8AE7C")),
+    "pulses": ("c", 7, 7, ("#C66838", "#A85024", "#DC824A")),
+    "maize": ("r", 8, 7, ("#F2BA22", "#D99E10", "#FFD042")),
+    "jute bag": ("r", 12, 12, ("#B38D56", "#99733E", "#CA9F64")),
+    "pp bag": ("r", 12, 12, ("#E8ECED", "#CED5D7", "#F5F8F9")),
 }
 
 

@@ -7,9 +7,9 @@ from .models import BlogPost, Category, Product
 
 class SiteTests(TestCase):
     def test_seed_data(self):
-        self.assertEqual(Category.objects.count(), 4)
-        self.assertEqual(Product.objects.count(), 12)
-        self.assertEqual(BlogPost.objects.count(), 3)
+        self.assertEqual(Category.objects.count(), 5)
+        self.assertEqual(Product.objects.count(), 20)
+        self.assertEqual(BlogPost.objects.count(), 6)
 
     def test_pages_render(self):
         for name in ["home", "about", "products", "gallery", "blog", "contact", "privacy", "terms"]:
@@ -22,23 +22,35 @@ class SiteTests(TestCase):
         p = Product.objects.get(name="Turmeric")
         r = self.client.get(p.get_absolute_url())
         self.assertContains(r, "<h1>Turmeric</h1>", html=False)
+        self.assertContains(r, "HS Heading 0910")
         b = BlogPost.objects.first()
         self.assertContains(self.client.get(b.get_absolute_url()), b.title)
 
+    def test_legacy_rice_redirect(self):
+        r = self.client.get("/products/rice/")
+        self.assertRedirects(r, "/products/basmati-rice/", status_code=301)
+
+    def test_bag_department_products(self):
+        jute = Product.objects.get(name="Jute bag")
+        self.assertEqual(jute.category.name, "Bag department")
+        self.assertEqual(jute.hs_code, "6305")
+        r = self.client.get(jute.get_absolute_url())
+        self.assertEqual(r.status_code, 200)
+
     def test_inactive_product_hidden(self):
-        p = Product.objects.get(name="Rice")
+        p = Product.objects.get(name="Basmati rice")
         p.is_active = False
         p.save()
         self.assertEqual(self.client.get(p.get_absolute_url()).status_code, 404)
-        self.assertNotContains(self.client.get(reverse("products")), 'data-name="Rice"')
+        self.assertNotContains(self.client.get(reverse("products")), 'data-name="Basmati rice"')
 
     def test_dynamic_product_and_order(self):
         c = Category.objects.first()
         Product.objects.create(name="Test Item", category=c, description="x", order=1)
-        Product.objects.filter(name="Rice").update(order=30)
+        Product.objects.filter(name="Basmati rice").update(order=30)
         html = self.client.get(reverse("products")).content.decode()
-        self.assertLess(html.index('data-name="Test Item"'), html.index('data-name="Rice"'))
-        self.assertLess(html.index('data-name="Chilli"'), html.index('data-name="Rice"'))
+        self.assertLess(html.index('data-name="Test Item"'), html.index('data-name="Basmati rice"'))
+        self.assertLess(html.index('data-name="Chilli"'), html.index('data-name="Basmati rice"'))
 
     def test_art_svg_and_seo(self):
         r = self.client.get(reverse("product_art", args=["chilli"]))

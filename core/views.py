@@ -82,8 +82,12 @@ def _crumb(*items):
 
 
 def product_detail(request, slug):
+    if slug == "rice" and not Product.objects.filter(slug="rice", is_active=True).exists():
+        from django.shortcuts import redirect
+        return redirect("product_detail", slug="basmati-rice", permanent=True)
     p = get_object_or_404(Product.objects.select_related("category"), slug=slug, is_active=True)
-    wa_text = urllib.parse.quote("Hello %s, I would like a quote for %s" % (NAME, p.name))
+    wa_extra = " (HS: %s)" % p.hs_code if p.hs_code else ""
+    wa_text = urllib.parse.quote("Hello %s, I would like a quote for %s%s" % (NAME, p.name, wa_extra))
     img = request.build_absolute_uri(p.image_url)
     desc = (p.description or p.name)[:160]
     url = settings.SITE_URL + p.get_absolute_url()
