@@ -96,6 +96,18 @@ def add_blog_posts(apps, schema_editor):
                 is_published=True,
             )
 
+    # Ensure the initial posts also have images
+    legacy_images = {
+        "how-to-choose-export-grade-spices": "blog/export-grade-spices.jpg",
+        "why-makhana-is-growing-worldwide": "blog/makhana-worldwide.jpg",
+        "documents-needed-for-an-export-shipment": "blog/export-documents-guide.jpg",
+    }
+    for l_slug, img in legacy_images.items():
+        b = BlogPost.objects.filter(slug=l_slug).first()
+        if b and not b.image:
+            b.image = img
+            b.save()
+
 
 class Migration(migrations.Migration):
     dependencies = [("core", "0005_populate_catalog_2026")]

@@ -88,3 +88,46 @@ class SiteTests(TestCase):
             self.assertTrue(p.image_url.startswith("/static/img/"), p.name)
             rel = p.image_url.replace("/static/", "")
             self.assertTrue(os.path.exists(os.path.join(settings.BASE_DIR, "static", rel)), p.name)
+
+    def test_all_20_products_detail_and_art(self):
+        prods = list(Product.objects.filter(is_active=True))
+        self.assertEqual(len(prods), 20)
+        for p in prods:
+            r = self.client.get(p.get_absolute_url())
+            self.assertEqual(r.status_code, 200, f"Failed on product: {p.slug}")
+            self.assertContains(r, p.name)
+            self.assertContains(r, p.category.name)
+            if p.hs_code:
+                self.assertContains(r, f"HS Heading {p.hs_code}")
+            # Test art endpoint
+            r_art = self.client.get(reverse("product_art", args=[p.slug]))
+            self.assertEqual(r_art.status_code, 200, f"Art failed on: {p.slug}")
+            self.assertEqual(r_art["Content-Type"], "image/svg+xml")
+            self.assertIn(b"<svg", r_art.content)
+
+    def test_all_6_blog_posts_detail(self):
+        posts = list(BlogPost.objects.filter(is_published=True))
+        self.assertEqual(len(posts), 6)
+        for b in posts:
+            r = self.client.get(b.get_absolute_url())
+            self.assertEqual(r.status_code, 200, f"Failed on blog post: {b.slug}")
+            self.assertContains(r, b.title)
+
+    def test_all_products_and_posts_in_sitemap(self):
+        r = self.client.get(reverse("sitemap"))
+        self.assertEqual(r.status_code, 200)
+        content = r.content.decode("utf-8")
+        for p in Product.objects.filter(is_active=True):
+            self.assertIn(p.get_absolute_url(), content, f"Missing in sitemap: {p.slug}")
+        for b in BlogPost.objects.filter(is_published=True):
+            self.assertIn(b.get_absolute_url(), content, f"Missing in sitemap: {b.slug}")
+
+    def test_search_text_properties(self):
+        for p in Product.objects.all():
+            st = p.search_text
+            self.assertIn(p.name.lower(), st)
+            self.assertIn(p.category.name.lower(), st)
+            if p.hs_code:
+                self.assertIn(p.hs_code.lower(), st)
+            if p.varieties:
+                self.assertIn(p.varieties.lower(), st)
