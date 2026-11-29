@@ -86,20 +86,50 @@ def product_detail(request, slug):
         from django.shortcuts import redirect
         return redirect("product_detail", slug="basmati-rice", permanent=True)
     p = get_object_or_404(Product.objects.select_related("category"), slug=slug, is_active=True)
+    from core.specs import get_specs
+    specs = get_specs(p.slug) or {}
+
     wa_extra = " (HS: %s)" % p.hs_code if p.hs_code else ""
     wa_text = urllib.parse.quote("Hello %s, I would like a quote for %s%s" % (NAME, p.name, wa_extra))
     img = request.build_absolute_uri(p.image_url)
-    desc = (p.description or p.name)[:160]
+    origin_text = specs.get("origin") or "Gujarat, India"
+    title = f"{p.name} Exporter from {origin_text}: Spec Sheet & Grades | {NAME}"
+    desc = f"Export-grade {p.name} (HS {p.hs_code}) from {origin_text}. {p.specification}. Full technical specifications, packing, container loading and COA tests."[:160]
     url = settings.SITE_URL + p.get_absolute_url()
     ld = [
         {"@context": "https://schema.org", "@type": "Product", "name": p.name,
          "description": desc, "image": img, "url": url, "category": p.category.name,
+         "mpn": p.hs_code, "sku": p.slug,
          "brand": {"@type": "Brand", "name": NAME},
-         "manufacturer": {"@type": "Organization", "name": NAME}},
+         "manufacturer": {"@type": "Organization", "name": NAME},
+         "countryOfOrigin": {"@type": "Country", "name": "India"}},
         _crumb(("Home", "/"), ("Products", "/products/"), (p.name, p.get_absolute_url())),
     ]
-    return _page(request, "product", title="%s | %s" % (p.name, NAME), description=desc, image=img,
-                 ld=ld, product=p, wa_text=wa_text)
+    return _page(request, "product", title=title, description=desc, image=img,
+                 ld=ld, product=p, specs=specs, wa_text=wa_text)
+
+
+def product_spec_sheet(request, slug):
+    p = get_object_or_404(Product, slug=slug, is_active=True)
+    from core.specs import get_specs
+    from core.pdf import generate_product_spec_pdf
+    s = get_specs(p.slug) or {
+        "slug": p.slug,
+        "name": p.name,
+        "hs": p.hs_code,
+        "category": p.category.name,
+        "origin": "Gujarat, India",
+        "headline_specs": p.specification,
+        "description": p.description,
+        "packing_loading": {"standard_packing": p.packing, "per_20ft_container": p.loading},
+        "tests": ["COA", "Purity", "Moisture"],
+        "documents": ["Certificate of Analysis", "Phytosanitary Certificate", "Certificate of Origin"],
+        "updated": "2026-11-29"
+    }
+    pdf_bytes = generate_product_spec_pdf(s)
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{p.slug}-specification-sheet.pdf"'
+    return response
 
 
 def post_detail(request, slug):

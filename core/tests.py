@@ -131,3 +131,37 @@ class SiteTests(TestCase):
                 self.assertIn(p.hs_code.lower(), st)
             if p.varieties:
                 self.assertIn(p.varieties.lower(), st)
+
+    def test_product_spec_pdf_downloads_all_20_products(self):
+        for p in Product.objects.filter(is_active=True):
+            r = self.client.get(reverse("product_spec_sheet", args=[p.slug]))
+            self.assertEqual(r.status_code, 200, f"Spec sheet failed for {p.slug}")
+            self.assertEqual(r["Content-Type"], "application/pdf")
+            self.assertGreater(len(r.content), 1000, f"Spec sheet empty for {p.slug}")
+            self.assertTrue(r.content.startswith(b"%PDF"), f"Not valid PDF for {p.slug}")
+
+    def test_product_spec_page_layout_elements(self):
+        p = Product.objects.get(slug="basmati-rice")
+        r = self.client.get(p.get_absolute_url())
+        self.assertContains(r, "Technical Specifications")
+        self.assertContains(r, "Packing &amp; Container Loading")
+        self.assertContains(r, "Quality Testing &amp; Export Compliance")
+        self.assertContains(r, "Download spec sheet (PDF)")
+        self.assertContains(r, "Average raw grain length")
+        self.assertContains(r, "8.3 mm and above")
+        self.assertContains(r, "1006.30.20")
+        self.assertContains(r, '"@type": "Product"')
+
+    def test_makhana_and_quinoa_hs_specifications(self):
+        from core.specs import get_specs
+        makhana = Product.objects.get(slug="makhana")
+        self.assertNotEqual(makhana.hs_code.lower(), "on request")
+        self.assertIn("1904", makhana.hs_code)
+        m_spec = get_specs("makhana")
+        self.assertEqual(m_spec["hs"], "1904.10.20")
+
+        q_spec = get_specs("quinoa")
+        millet_spec = get_specs("millet")
+        self.assertNotEqual(q_spec["hs"], millet_spec["hs"])
+        self.assertEqual(q_spec["hs"], "1008.50.00")
+        self.assertEqual(millet_spec["hs"], "1008.21.00")

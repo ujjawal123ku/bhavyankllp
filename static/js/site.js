@@ -139,8 +139,38 @@ function openPop(){try{if(sessionStorage.getItem("popSeen"))return}catch(x){}
 if(!pop||pop.open||!pop.showModal)return;pop.showModal();try{sessionStorage.setItem("popSeen","1")}catch(x){}}
 setTimeout(openPop,7000);
 if(pop)pop.addEventListener("click",function(e){if(e.target===pop||(e.target.closest&&e.target.closest("[data-x]")))pop.close()});
-/* product page: add to enquiry */
-var pda=$("pd-add");if(pda)pda.onclick=function(){toggle(pda.dataset.name)};
+/* product page: variant & grade selection and add to enquiry */
+var pda=$("pd-add");
+if(pda){
+  function updatePdSelection(){
+    var base=pda.getAttribute("data-base-name")||pda.getAttribute("data-name");
+    var vChip=document.querySelector("#pd-variant-chips button.active");
+    var gChip=document.querySelector("#pd-grade-chips button.active");
+    var parts=[];
+    if(vChip)parts.push(vChip.getAttribute("data-val"));
+    if(gChip){
+      var gVal=gChip.getAttribute("data-val");
+      if(!vChip||vChip.getAttribute("data-val")!==gVal)parts.push(gVal);
+    }
+    var full=base;
+    if(parts.length)full+=" ("+parts.join(", ")+")";
+    pda.dataset.name=full;
+  }
+  document.querySelectorAll(".pd-variant-chips button, .pd-grade-chips button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var parent=btn.parentElement;
+      parent.querySelectorAll("button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false")});
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed","true");
+      updatePdSelection();
+    });
+  });
+  pda.onclick=function(){
+    updatePdSelection();
+    toggle(pda.dataset.name);
+    var msg=$("pd-added-msg");if(msg)msg.hidden=false;
+  };
+}
 /* product gallery: enlarge */
 if(lb&&lbi)[].forEach.call(document.querySelectorAll("#gal2 button"),function(b){b.onclick=function(){var m=b.querySelector("img");lbi.src=m.src;lbi.alt=m.alt;lb.showModal()}});
 /* count-up and reveal */
