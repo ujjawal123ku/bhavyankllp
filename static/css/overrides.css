@@ -106,10 +106,13 @@ section.dk .head p{color:var(--green-700)!important}
 
 /* Faded Green Hero Banner & Balanced Faded Deep Sage Footer */
 .hero{background:radial-gradient(1000px 520px at 78% 8%,#5a8571,#3d6352 70%)!important}
-footer{background:#233a2f!important;color:#dbe6df!important}
-footer .copy{border-top:1px solid rgba(255,255,255,.12)!important}
-footer a{color:#e8f1ec}
-footer a:hover{color:var(--gold-500)}
+footer{background:#f4f6f4!important;color:#3b4d43!important;border-top:1px solid var(--green-200)}
+footer h3{color:var(--green-900)!important;font-weight:700}
+footer p{color:#425249!important}
+footer a{color:var(--green-700)!important;text-decoration:none}
+footer a:hover{color:var(--gold-600)!important;text-decoration:underline}
+footer .copy{border-top:1px solid var(--green-200)!important;color:#6b7e74!important}
+footer #qr{border:1px solid var(--green-200);box-shadow:0 2px 8px rgba(32,53,42,.06)}
 
 /* Blog Card Enhancements & Non-Image Fallback Handling */
 .bl article{display:flex;flex-direction:column;background:#ffffff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0!important;transition:transform .25s ease,box-shadow .25s ease}
@@ -135,11 +138,22 @@ footer a:hover{color:var(--gold-500)}
 
 /* Product cards row actions */
 .row .row-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.row .btn-card-spec{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font:600 13px "Inter",sans-serif;text-decoration:none;background:var(--green-50);color:var(--green-900);border:1px solid var(--green-200);transition:background .15s}
+.row .btn-card-spec{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font:600 13px "Inter",sans-serif;text-decoration:none;background:var(--green-50);color:var(--green-900);border:1px solid var(--green-200);transition:background .15s;white-space:nowrap}
 .row .btn-card-spec:hover{background:var(--green-100);color:var(--green-900)}
-.row .btn-card-pdf{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;font:700 12px "Inter",sans-serif;text-decoration:none;background:#ffffff;color:var(--green-800);border:1px solid var(--green-200);transition:all .15s}
+.row .btn-card-pdf{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;font:700 12px "Inter",sans-serif;text-decoration:none;background:#ffffff;color:var(--green-800);border:1px solid var(--green-200);transition:all .15s;white-space:nowrap}
 .row .btn-card-pdf:hover{background:var(--green-100);border-color:var(--green-600);color:var(--green-900)}
-@media (max-width:768px){.row .row-actions{width:100%;justify-content:flex-start;margin-top:10px}}
+@media (max-width:768px){
+  .row{align-items:start}
+  .row:hover{padding-left:14px}
+  .row .row-actions{grid-column:1/-1;width:100%;justify-content:flex-start;margin-top:10px}
+  .row .add{width:auto;text-align:center}
+}
+@media (max-width:420px){
+  .row .row-actions{gap:6px}
+  .row .add{padding:8px 14px;font-size:.88rem}
+  .row .btn-card-spec{padding:8px 11px;font-size:12px}
+  .row .btn-card-pdf{padding:8px 10px;font-size:11.5px}
+}
 
 /* Product Specification Page Layout */
 #pd{padding:clamp(32px,5vw,60px) 0;background:var(--bg)}
